@@ -31,10 +31,7 @@ export default async function RootLayout({
   let session = null;
   try {
     session = await getServerSession(authOptions);
-  } catch (err: any) {
-    if (err?.digest === 'DYNAMIC_SERVER_USAGE') {
-      throw err;
-    }
+  } catch (err) {
     console.error("Failed to retrieve server session in RootLayout:", err);
   }
   return (
